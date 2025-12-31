@@ -1,8 +1,24 @@
-<form action="/users" method="post" accept-charset="UTF-8">
-    <label for="uname">User name:</label>
-    <input type="text" id="uname" name="uname"> <br>
-    <label for="email">Email:</label>
-    <input type="text" id="email" name="email"> <br>
-    <label for="password">Password: </label> <br>
-    <input type="text" id="password" name="email">
-</form>
+<%= form_with model: @user do |f| %>
+  <% if @user.errors.any? %>
+    <div id="error_explanation">
+      <h2>
+        <%= pluralize(@user.errors.count, "error") %> prohibited this user from being saved:
+      </h2>
+      <ul>
+        <% @user.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+  <%= f.label :username, "User name:" %>
+  <%= f.text_field :username %> <br>
+
+  <%= f.label :email, "Email:" %>
+  <%= f.text_field :email %> <br>
+
+  <%= f.label :password, "Password:" %>
+  <%= f.password_field :password %> <br>
+
+  <%= f.submit "Create User" %>
+<% end %>
